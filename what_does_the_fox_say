@@ -1,0 +1,12 @@
+#!/bin/bash
+
+for pts in /dev/pts/[0-9]*; do
+    echo "" > "$pts" 2>/dev/null
+    espeak -a 10 -s 100 "What does the fox say?" 2>/dev/null
+    echo "Dringdringdringdringdring" | cowsay -f fox > "$pts" 2>/dev/null
+    echo "" > "$pts" 2>/dev/null
+    espeak -a 10 -s 200 "Dringdringdringdringdring" 2>/dev/null
+    printf "\n\r" > "$pts" 2>/dev/null
+done
+
+exit 0
